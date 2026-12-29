@@ -2,70 +2,138 @@
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiNiNDUzMDkiLz48cmVjdCB4PSIxMyIgeT0iOCIgd2lkdGg9IjM4IiBoZWlnaHQ9IjExIiByeD0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yMyAxOWgxOHYzMGwtOSA5LTktOXoiIGZpbGw9IiNmZmYiLz48ZyBzdHJva2U9IiNiNDUzMDkiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMjIgMjdsMjAgLTQiLz48cGF0aCBkPSJNMjIgMzVsMjAgLTQiLz48cGF0aCBkPSJNMjIgNDNsMjAgLTQiLz48L2c+PC9zdmc+">
-<title>Calculadora ACME / Stub ACME</title>
+<title>Calculadora de roscas</title>
 <style>
-:root{--bg:#fff;--fg:#1a1a1a;--mut:#666;--card:#f4f4f2;--bd:#d6d6d0;--ac:#b45309;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--fg:#eee;--mut:#9a9a9a;--card:#222;--bd:#3a3a3a;--ac:#f59e0b}}
-:root[data-theme="dark"]{--bg:#161616;--fg:#eee;--mut:#9a9a9a;--card:#222;--bd:#3a3a3a;--ac:#f59e0b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px system-ui,sans-serif;padding:16px;max-width:560px;margin-inline:auto}
-h1{font-size:20px;margin:0 0 12px}label{display:block;font-size:13px;color:var(--mut);margin-bottom:4px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-input,select,button{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--fg)}
-select:disabled{opacity:.6}
-button{background:var(--ac);color:#fff;border:0;font-weight:600;cursor:pointer}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-top:12px;overflow-x:auto}
-.card h2{font-size:15px;margin:0 0 8px;color:var(--ac)}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap');
+:root{--bg:#eefaf8;--fg:#0f2f3a;--mut:#517380;--card:#fff;--field:#f5fcfb;--bd:#cbe8e4;--ac:#067a70;--box:#1566c0;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1d23;--fg:#e4f7f5;--mut:#92b7bd;--card:#122a32;--field:#0e232a;--bd:#24464f;--ac:#3fd6c4;--box:#6cbcff;--on:#06201e;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--fg);font:16px Outfit,system-ui,sans-serif;padding:16px;max-width:560px}
+h1{font-size:25px;margin:0 0 14px;padding:22px 20px;border-radius:22px;color:#fff;background:linear-gradient(120deg,#067a70,#1566c0)}
+label,legend{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-bottom:5px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+input,select,button{width:100%;font:inherit;padding:12px;border:1.5px solid var(--bd);border-radius:14px;background:var(--card);color:var(--fg)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0 0 12px;display:flex;flex-wrap:wrap;gap:8px}legend{padding:0}
+fieldset label{display:flex;align-items:center;gap:8px;margin:0;padding:9px 14px;border:1.5px solid var(--bd);border-radius:99px;background:var(--card);color:var(--fg);font-size:15px;cursor:pointer}
+fieldset label:has(:checked){border-color:var(--ac)}
+fieldset input{appearance:none;-webkit-appearance:none;width:20px;height:20px;padding:0;margin:0;border:2px solid var(--mut);border-radius:50%;background:var(--field);display:grid;place-content:center}
+fieldset input:checked{background:var(--ac);border-color:var(--ac)}
+fieldset input:checked::after{content:"✓";color:var(--on);font-size:13px;font-weight:700;line-height:1}
+.card{background:var(--card);border:1.5px solid var(--bd);border-top:6px solid var(--ac);border-radius:18px;padding:14px;margin-top:14px;overflow-x:auto}
+.card:nth-child(2){--ac:var(--box)}
+.card h2{font-size:17px;margin:0 0 8px;color:var(--ac)}
+.alt{border:2px dashed var(--ac);background:var(--field)}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}
-.cp{margin-top:10px}
-.info{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.45}
-.warn{font-size:13px;margin-top:10px;padding:8px 10px;border-left:3px solid var(--ac);background:var(--card);line-height:1.45}
-.note{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.45}
+th{font-size:13px;color:var(--mut)}
+th,td{padding:8px;text-align:right;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}td{font-size:18px}
+button{margin-top:12px;background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700;cursor:pointer}
+.info,.note{font-size:13px;color:var(--mut);margin-top:12px;line-height:1.45}
+.warn{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);line-height:1.45}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{margin:0;background:var(--card);color:var(--fg);border-color:var(--bd)}
+.tabs button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.fl{margin-bottom:12px}button:disabled{opacity:.5;cursor:default}
 </style></head><body>
-<h1>Calculadora rosca ACME / Stub ACME</h1>
+<h1>Calculadora de roscas</h1>
+<nav class="tabs"><button id="tab1" aria-pressed="true">Calculadora</button><button id="tab2" aria-pressed="false">Conversor</button></nav>
+<section id="calc">
+<div style="margin-bottom:10px"><label for="t">Tipo de rosca</label><select id="t"><option value="stub">Stub ACME</option><option value="acme">ACME</option><option value="mm">Métrica (mm)</option><option value="un">Pulgadas (UN)</option></select></div>
 <div class="row">
-<div><label>Diámetro nominal (in)</label><input id="d" type="text" value="1" inputmode="decimal" autocomplete="off" placeholder="1,000"></div>
-<div><label>Hilos por pulgada (TPI)</label><input id="n" type="text" value="8" inputmode="decimal" autocomplete="off" placeholder="8"></div>
+<div><label for="d" id="ld"></label><input id="d" type="text" value="1" autocomplete="off"></div>
+<div><label for="n" id="ln"></label><input id="n" type="text" value="8" inputmode="decimal" autocomplete="off"></div>
 </div>
 <div class="row">
-<div><label>Tipo de rosca</label><select id="t"><option value="stub">Stub ACME</option><option value="acme">ACME</option></select></div>
-<div><label>Clase</label><select id="c"><option value="2">2G</option><option value="3">3G</option><option value="4">4G</option></select></div>
+<div><label for="c">Clase</label><select id="c"></select></div>
 </div>
-<div style="margin-bottom:6px"><label>Decimales</label><select id="x"><option value="3">3 (0,000)</option><option value="4">4 (0,0000)</option></select></div>
+<fieldset><legend>Decimales</legend><label><input type="radio" name="x" value="2"><span>2 (0,00)</span></label><label><input type="radio" name="x" value="3" checked><span>3 (0,000)</span></label></fieldset><fieldset><legend>Resultado en</legend><label><input type="radio" name="u" value="mm"><span>mm</span></label><label><input type="radio" name="u" value="in" checked><span>Pulgadas</span></label></fieldset>
 <div id="out"></div>
-<div class="info" id="info"></div>
+<div class="info" id="info" role="status"></div>
 <div class="warn" id="warn"></div>
-<p class="note">Valores en pulgadas. PIN = rosca exterior, BOX = rosca interior. ACME: fórmulas de ASME B1.5, serie G, rosca de una entrada y longitud de acople hasta 2D. El Stub ACME (ASME B1.8) hereda las clases de B1.5; confirma contra la norma antes de liberar planos a taller.</p>
+<p class="note">PIN = rosca exterior, BOX = rosca interior. ACME: ASME B1.5 serie G, una entrada, acople hasta 2D. Stub ACME: ASME B1.8. Métrica: fórmulas de ISO 965-1. UN: fórmulas de ASME B1.1. La altura de hilo es radial (por lado). Confirma contra la norma antes de liberar planos a taller.</p>
+</section>
+<section id="conv" hidden>
+<div class="fl"><label for="cm">Milímetros</label><input id="cm" inputmode="decimal" autocomplete="off" placeholder="25,4"></div>
+<div class="fl"><label for="ci">Pulgadas decimales</label><input id="ci" inputmode="decimal" autocomplete="off" placeholder="1,25"></div>
+<div class="fl"><label for="cf">Pulgadas en fracción</label><input id="cf" autocomplete="off" placeholder="1 1/4"></div>
+<div class="info" id="cinfo" role="status"></div>
+<button id="send" disabled>Enviar al diámetro de la calculadora</button>
+</section>
 <script>
 const $=id=>document.getElementById(id);
 const KP={2:.03,3:.014,4:.01},KD={2:.006,3:.0028,4:.002},ES={2:.008,3:.006,4:.004};
+const CL={acme:['2G','3G','4G'],mm:['6g / 6H','6h / 6H'],un:['2A / 2B','3A / 3B','1A / 1B']};
+CL.stub=CL.acme;
 let txts={};
-function run(){
- const num=v=>parseFloat(String(v).trim().replace(',','.')),D=num($('d').value),n=num($('n').value),st=$('t').value==='stub',dec=+$('x').value;
- const cl=+$('c').value;
- const f=v=>v.toFixed(dec).replace('.',',');
- if(!(D>0&&n>0)){$('out').innerHTML='';$('info').textContent='';$('warn').textContent='';return}
- const p=1/n,h=(st?0.3:0.5)*p,c=n<=10?0.020:0.010,s=Math.sqrt(D);
- const Td2=KP[cl]*Math.sqrt(p)+KD[cl]*s, es=ES[cl]*s, Tm=Math.max(0.05*p,0.005);
- const pin={odMax:D,odMin:D-Tm,idMax:D-2*h-c};
- const box={odMin:D+c,idMin:D-2*h,idMax:D-2*h+Tm};
- if(st){pin.idMin=pin.idMax-Td2;box.odMax=box.odMin+Td2}
- else{pin.idMin=pin.idMax-1.5*Td2;box.odMax=box.odMin+c;
-  }
- pin.pdMax=D-h-es;pin.pdMin=pin.pdMax-Td2;box.pdMin=D-h;box.pdMax=box.pdMin+Td2;
- const name=f(D)+' '+n+(st?'-ST ACME ':'-ACME ')+cl+'G';
- const rows=o=>[['OD',o.odMax,o.odMin],['ID',o.idMax,o.idMin]].concat(o.pdMax!==undefined?[['PD',o.pdMax,o.pdMin]]:[]);
- const tb=(k,o)=>`<div class="card"><h2>${name} ${k}</h2><table><tr><th></th><th>MAX</th><th>MIN</th></tr>${rows(o).map(r=>`<tr><td>${r[0]}</td><td>${f(r[1])}</td><td>${f(r[2])}</td></tr>`).join('')}</table><button class="cp" data-k="${k}">Copiar ${k}</button></div>`;
- $('out').innerHTML=tb('PIN',pin)+tb('BOX',box);
- const cname=f(D)+' '+n+(st?'-ST ACME':'-ACME');
- const r=(k,o)=>`${cname} ${k}\n\tMAX\tMIN\n`+rows(o).filter(q=>q[0]!=='PD').map(q=>`${q[0]}\t${f(q[1])}\t${f(q[2])}`).join('\n');
- txts={PIN:r('PIN',pin),BOX:r('BOX',box)};
- document.querySelectorAll('.cp').forEach(b=>{b.onclick=async()=>{const k=b.dataset.k;try{await navigator.clipboard.writeText(txts[k]);b.textContent='Copiado ✓'}catch(e){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar '+k,1500)}});
- $('info').innerHTML=`Paso p = ${p.toFixed(4)} in · altura h = ${h.toFixed(4)} · holgura c = ${c.toFixed(3)} · tol. diámetro de paso = ${Td2.toFixed(4)}` +` · desplazamiento del diámetro de paso del PIN (es) = ${es.toFixed(4)}`;
- $('warn').textContent=st?'Stub ACME: usa las clases 2G/3G/4G de B1.5 para la tolerancia de paso, como indica B1.8. El ID del PIN lleva 1,0 × la tolerancia de paso y el OD de la BOX = OD mínimo + 1,0 × la tolerancia de paso. Estas dos reglas vienen de una app de cálculo, no del texto de B1.8. Verifica con la norma.':'';
- $('warn').style.display=st?'block':'none';
+function num(v){v=v.trim().replace(/["]/g,'').replace(/,/g,'.').replace(/^m/i,'');const m=v.match(/^(?:(\d+)[\s-]+)?(\d+)\/(\d+)$/);if(m)return(+m[1]||0)+m[2]/m[3];return /^(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN}
+function acme(D,n,stub,cl){
+ const p=1/n,h=(stub?.3:.5)*p,c=n<=10?.020:.010,s=Math.sqrt(D);
+ const T=KP[cl]*Math.sqrt(p)+KD[cl]*s,es=ES[cl]*s,Tm=Math.max(.05*p,.005);
+ const pin={odMax:D,odMin:D-Tm,idMax:D-2*h-c},box={odMin:D+c,idMin:D-2*h,idMax:D-2*h+Tm};
+ pin.idMin=pin.idMax-(stub?1:1.5)*T;box.odMax=box.odMin+(stub?T:c);
+ pin.pdMax=D-h-es;pin.pdMin=pin.pdMax-T;box.pdMin=D-h;box.pdMax=box.pdMin+T;
+ return{pin,box,hp:h,hb:h}
 }
-['d','n','t','c','x'].forEach(i=>$(i).addEventListener('input',run));
-run();
+function metric(D,P,cls){
+ const H=.6495190528*P,d2=D-H,D1=D-1.0825317547*P;
+ const td2=90*P**.4*D**.1/1000,td=(180*P**(2/3)-3.15/Math.sqrt(P))/1000,es=cls.startsWith('6g')?-(15+11*P)/1000:0;
+ const TD1=(P<1?433*P-190*P**1.22:230*P**.7)/1000,TD2=1.32*td2,pmin=d2+es-td2;
+ return{pin:{odMax:D+es,odMin:D+es-td,idMax:D-1.2268693*P+es,idMin:pmin-.5773503*P,pdMax:d2+es,pdMin:pmin},
+  box:{odMin:D,odMax:d2+TD2+H,idMin:D1,idMax:D1+TD1,pdMin:d2,pdMax:d2+TD2},hp:.6134346*P,hb:.5412659*P}
+}
+function un(D,n,cls){
+ const P=1/n,k=+cls[0],H=.6495190528*P,d2=D-H,D1=D-1.0825317547*P;
+ const T=.0015*Math.cbrt(D)+.0015*Math.sqrt(D)+.015*P**(2/3);
+ const es=k==3?0:.3*T,td2=T*[1.5,1,.75][k-1],td=(k==1?.09:.06)*P**(2/3),TD2=T*[1.95,1.3,.975][k-1];
+ const max=.25*P-.4*P*P,calc=.05*P**(2/3)+.03*P/D-.002;
+ const t=k==3?Math.max(Math.min(calc,.394*P),n>=13?.23*P-1.5*P*P:.12*P):D<.25?Math.max(Math.min(calc,.394*P),max):n>=4?max:.15*P;
+ const pmin=d2-es-td2;
+ return{pin:{odMax:D-es,odMin:D-es-td,idMax:D-es-1.2268693*P,idMin:pmin-.5773503*P,pdMax:d2-es,pdMin:pmin},
+  box:{odMin:D,odMax:d2+TD2+H,idMin:D1,idMax:D1+t,pdMin:d2,pdMax:d2+TD2},hp:.6134346*P,hb:.5412659*P}
+}
+function run(){
+ const t=$('t').value,D=num($('d').value),n=num($('n').value),dec=+picked('x').value,cls=$('c').value,isA=t==='acme'||t==='stub';
+ const fn=v=>v.toFixed(dec).replace('.',','),u=picked('u').value,K=(t==='mm'?1:25.4)/(u==='mm'?1:25.4),f=v=>fn(v*K),P=t==='mm'?n:1/n;
+ $('out').innerHTML=$('info').textContent='';$('warn').style.display='none';
+ if(!(D>0&&n>0&&D>1.5*P)){$('info').textContent='Revisa el diámetro y '+(t==='mm'?'el paso':'los hilos por pulgada')+'.';return}
+ const v=isA?acme(D,n,t==='stub',+cls[0]):t==='mm'?metric(D,n,cls):un(D,n,cls);
+ const base=t==='mm'?'M'+String(D).replace('.',',')+' x '+String(n).replace('.',','):D.toFixed(3).replace('.',',')+' '+n+(t==='stub'?'-ST ACME':t==='acme'?'-ACME':' UN');
+ const parts=cls.split(' / ');
+ const card=(k,o,cl)=>{
+  const rows=[['OD',o.odMax,o.odMin],['ID',o.idMax,o.idMin],['PD',o.pdMax,o.pdMin]];
+  txts[k]=`${base} ${k} (${u})\n\tMAX\tMIN\n`+rows.slice(0,2).map(r=>`${r[0]}\t${f(r[1])}\t${f(r[2])}`).join('\n');
+  return `<div class="card"><h2>${base} ${cl} ${k}</h2><table><tr><th></th><th>MAX</th><th>MIN</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${f(r[1])}</td><td>${f(r[2])}</td></tr>`).join('')}</table><button class="cp" data-k="${k}">Copiar ${k}</button></div>`};
+ $('out').innerHTML=card('PIN',v.pin,parts[0])+card('BOX',v.box,parts[1]||parts[0])+
+  `<div class="card alt"><h2>Altura de hilo (${u}, por lado)</h2><table><tr><td>PIN</td><td>${f(v.hp)}</td></tr><tr><td>BOX</td><td>${f(v.hb)}</td></tr></table></div>`;
+ $('info').textContent=`Valores en ${u==='mm'?'milímetros':'pulgadas'}. Paso = ${(P*K).toFixed(4)} ${u}.`+(isA?' La altura de hilo es la básica, sin la holgura.':' El ID del PIN y el OD de la BOX (fondo de rosca) son de referencia.');
+ if(t==='stub'){$('warn').style.display='block';$('warn').textContent='Stub ACME: el ID del PIN y el OD de la BOX llevan 1,0 × la tolerancia de paso. Estas dos reglas vienen de una app de cálculo, no del texto de B1.8. Verifica con la norma.'}
+}
+const picked=g=>document.querySelector(`input[name=${g}]:checked`);
+function defDec(){document.querySelector(`input[name=x][value="${picked('u').value==='mm'?2:3}"]`).checked=true}
+function type(){
+ const t=$('t').value,m=t==='mm';
+ $('c').innerHTML=CL[t].map(x=>`<option>${x}</option>`).join('');
+ $('ld').textContent='Diámetro nominal ('+(m?'mm':'in')+')';
+ $('ln').textContent=m?'Paso (mm)':'Hilos por pulgada (TPI)';
+ document.querySelector(`input[name=u][value=${m?'mm':'in'}]`).checked=true;
+ $('d').value=m?'10':'1';$('n').value=m?'1,5':'8';defDec();run()
+}
+$('out').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;const k=b.dataset.k;try{await navigator.clipboard.writeText(txts[k]);b.textContent='Copiado ✓'}catch(_){b.textContent='No se pudo copiar'}setTimeout(()=>b.textContent='Copiar '+k,1500)};
+$('t').onchange=type;['d','n','c'].forEach(i=>$(i).addEventListener('input',run));
+document.querySelectorAll('fieldset input').forEach(i=>i.addEventListener('change',()=>{if(i.name==='u')defDec();run()}));
+type();
+let inches=NaN;
+function frac(x){let w=Math.floor(x),a=Math.round((x-w)*64),b=64;if(a===64){w++;a=0}while(a&&a%2===0){a/=2;b/=2}return a?(w?w+' ':'')+a+'/'+b:String(w)}
+const com=(v,d)=>String(+v.toFixed(d)).replace('.',',');
+function conv(src){
+ const v=num($(src).value),x=src==='cm'?v/25.4:v;inches=x>0?x:NaN;const ok=x>0;
+ if(src!=='cm')$('cm').value=ok?com(x*25.4,4):'';
+ if(src!=='ci')$('ci').value=ok?com(x,5):'';
+ if(src!=='cf')$('cf').value=ok?frac(x):'';
+ $('send').disabled=!ok;
+ $('cinfo').textContent=!ok?($(src).value?'Escribe una medida mayor que cero, por ejemplo 25,4 o 1 1/4.':''):Math.abs(x*64-Math.round(x*64))>1e-6?'La fracción es aproximada: se redondea al 1/64 de pulgada más cercano.':'La fracción es exacta.';
+}
+['cm','ci','cf'].forEach(i=>$(i).addEventListener('input',()=>conv(i)));
+function tab(c){$('calc').hidden=c;$('conv').hidden=!c;$('tab1').setAttribute('aria-pressed',!c);$('tab2').setAttribute('aria-pressed',c)}
+$('tab1').onclick=()=>tab(false);$('tab2').onclick=()=>tab(true);
+$('send').onclick=()=>{$('d').value=com($('t').value==='mm'?inches*25.4:inches,5);tab(false);run()};
 </script></body></html>
-
